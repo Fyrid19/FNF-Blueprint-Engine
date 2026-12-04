@@ -2,6 +2,10 @@ name: WindowsBinaries
 
 on: [push]
 
+env:
+  LIME_REPO: "https://github.com/FunkinCrew/lime.git"
+  LIME_HASH: "113019ba93f8baddfe3a00dfe36de8e220b13e87"
+
 jobs:
   buildDebug: # windows action build
     runs-on: windows-latest
@@ -28,16 +32,13 @@ jobs:
     - name: Fix Lime
       shell: pwsh
       run: | 
-        $hmmLibraries = Get-Content -Raw hmm.json | ConvertFrom-Json
-        $limeLibrary = $hmmLibraries | Where-Object { $_.name -eq "lime" }
-
         if (Test-Path .haxelib/lime) {
           Remove-Item -Recurse -Force -LiteralPath .haxelib/lime
         }
         
-        git clone $limeLibrary.url .haxelib/lime/git 
+        git clone ${{ env.LIME_REPO }} .haxelib/lime/git 
         cd .haxelib/lime/git
-        git checkout $limeLibrary.ref
+        git checkout ${{ env.LIME_HASH }}
         git submodule sync --recursive
         git submodule update --init --recursive
         haxelib dev lime .haxelib/lime/git
