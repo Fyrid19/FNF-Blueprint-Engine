@@ -25,6 +25,7 @@ jobs:
 
     - name: Fix Lime
       run: | 
+        haxelib run lime rebuild windows -clean
         haxelib run lime rebuild cpp -clean
 
     - name: Save Haxelib Cache
