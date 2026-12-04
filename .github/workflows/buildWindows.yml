@@ -26,6 +26,7 @@ jobs:
         haxelib run hmm install
 
     - name: Fix Lime
+      shell: pwsh
       run: | 
         $hmmLibraries = Get-Content -Raw hmm.json | ConvertFrom-Json
         $limeLibrary = $hmmLibraries | Where-Object { $_.name -eq "lime" }
