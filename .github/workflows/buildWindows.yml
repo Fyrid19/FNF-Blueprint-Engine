@@ -41,8 +41,8 @@ jobs:
         git checkout ${{ env.LIME_HASH }}
         git submodule sync --recursive
         git submodule update --init --recursive
+        cd ../../..
         haxelib dev lime .haxelib/lime/git
-        cd ../..
 
         haxelib run lime rebuild cpp -clean
 
