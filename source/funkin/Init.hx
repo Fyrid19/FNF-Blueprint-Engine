@@ -22,6 +22,11 @@ class Init extends MusicBeatState {
 	override function create() {
 		MusicBeatState.skipTransitionIn = MusicBeatState.skipTransitionOut = true;
 		
+		polymod.Polymod.init({
+			modRoot: "mods",
+			dirs: ["Funkin"] // temp
+		});
+		
 		Conductor.init();
 		FunkinAssets.init();
 		FunkinData.init();

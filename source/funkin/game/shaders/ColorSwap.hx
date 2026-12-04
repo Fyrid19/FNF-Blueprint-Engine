@@ -1,61 +1,53 @@
-package shaders;
+package funkin.game.shaders;
 
 import flixel.system.FlxAssets.FlxShader;
 
-class ColorSwap
-{
+class ColorSwap {
 	public var shader(default, null):ColorSwapShader;
 	public var colorToReplace(default, set):FlxColor;
 	public var newColor(default, set):FlxColor;
 	public var daTime(default, set):Float;
-
+	
 	public var hasOutline(default, set):Bool = false;
-
+	
 	public var hueShit:Float = 0;
-
-	public function new():Void
-	{
+	
+	public function new():Void {
 		shader = new ColorSwapShader();
 		shader.uTime.value = [0];
 		shader.money.value = [0];
 		shader.awesomeOutline.value = [hasOutline];
 	}
-
-	public function update(elapsed:Float):Void
-	{
+	
+	public function update(elapsed:Float):Void {
 		shader.uTime.value[0] += elapsed;
 		hueShit += elapsed;
 		// trace(shader.money.value[0]);
 	}
-
-	function set_colorToReplace(color:FlxColor):FlxColor
-	{
+	
+	function set_colorToReplace(color:FlxColor):FlxColor {
 		colorToReplace = color;
-
+		
 		return color;
 	}
-
-	function set_hasOutline(lol:Bool):Bool
-	{
+	
+	function set_hasOutline(lol:Bool):Bool {
 		shader.awesomeOutline.value = [lol];
 		return lol;
 	}
-
-	function set_daTime(daTime:Float):Float
-	{
+	
+	function set_daTime(daTime:Float):Float {
 		return daTime;
 	}
-
-	function set_newColor(color:FlxColor):FlxColor
-	{
+	
+	function set_newColor(color:FlxColor):FlxColor {
 		newColor = color;
-
+		
 		return color;
 	}
 }
 
-class ColorSwapShader extends FlxShader
-{
+class ColorSwapShader extends FlxShader {
 	@:glFragmentSource('
         #pragma header
 
@@ -151,8 +143,7 @@ class ColorSwapShader extends FlxShader
         }
 
     ')
-	public function new()
-	{
+	public function new() {
 		super();
 	}
 }

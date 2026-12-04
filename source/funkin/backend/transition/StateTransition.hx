@@ -28,13 +28,13 @@ class StateTransition extends MusicBeatSubstate {
 		add(gradient);
 		add(graphic);
 		
-		gradient.y = -FlxG.height;
+		gradient.y = -gradient.height;
 		
-		if (transType == OUT) {
+		if (transType == IN) {
 			graphic.y = gradient.y - graphic.height;
 		}
 		
-		FlxTween.tween(graphic, {y: transType == OUT ? FlxG.height + gradient.height : 0}, transTime, {onComplete: Void -> finishTransition()});
+		FlxTween.tween(gradient, {y: FlxG.height}, transTime, {onComplete: Void -> finishTransition()});
 	}
 	
 	override public function update(elapsed:Float) {
@@ -42,9 +42,9 @@ class StateTransition extends MusicBeatSubstate {
 		
 		if (gradient != null && graphic != null) {
 			if (transType == OUT) {
-				gradient.y = graphic.y + graphic.height;
+				graphic.y = gradient.y + gradient.height;
 			} else {
-				gradient.y = graphic.y - gradient.height;
+				graphic.y = gradient.y - graphic.height;
 			}
 		}
 	}

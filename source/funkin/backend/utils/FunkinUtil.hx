@@ -1,41 +1,35 @@
-package utils;
+package funkin.backend.utils;
 
 import lime.utils.Assets;
 import lime.system.System;
 
 import haxe.Exception;
 
-class FunkinUtil
-{
+class FunkinUtil {
 	public static var difficultyArray:Array<String> = ['EASY', 'NORMAL', 'HARD'];
-
-	public static function difficultyString():String
-	{
+	
+	public static function difficultyString():String {
 		return difficultyArray[Difficulty.getIndex(PlayState.songDiff)]; // fucking dumb but here to prevent errors until i remove it
 	}
-
-	public static function coolTextFile(path:String):Array<String>
-	{
+	
+	public static function coolTextFile(path:String):Array<String> {
 		var daList:Array<String> = Assets.getText(path).trim().split('\n');
-
-		for (i in 0...daList.length)
-		{
+		
+		for (i in 0...daList.length) {
 			daList[i] = daList[i].trim();
 		}
-
+		
 		return daList;
 	}
-
-	public static function numberArray(max:Int, ?min = 0):Array<Int>
-	{
+	
+	public static function numberArray(max:Int, ?min = 0):Array<Int> {
 		var dumbArray:Array<Int> = [];
-		for (i in min...max)
-		{
+		for (i in min...max) {
 			dumbArray.push(i);
 		}
 		return dumbArray;
 	}
-
+	
 	/**
 		Lerps camera, but accountsfor framerate shit?
 		Right now it's simply for use to change the followLerp variable of a camera during update
@@ -43,11 +37,10 @@ class FunkinUtil
 			Actually make and modify the scroll and lerp shit in it's own function
 			instead of solely relying on changing the lerp on the fly
 	 */
-	public static function camLerpShit(lerp:Float):Float
-	{
+	public static function camLerpShit(lerp:Float):Float {
 		return lerp * (FlxG.elapsed / (1 / 60));
 	}
-
+	
 	public static function switchState(next:Dynamic = null) {
 		if (next == null) {
 			refreshState();
@@ -55,15 +48,15 @@ class FunkinUtil
 		}
 		FlxG.switchState(next);
 	}
-
+	
 	public static function refreshState() {
 		FlxG.resetState();
 	}
-
+	
 	public static function formatMemory(mem:Float) {
 		return flixel.util.FlxStringUtil.formatBytes(mem);
 	}
-
+	
 	public static function forceCrash(?msg:String = 'No message provided (forced crash)') {
 		throw msg; // yeah, thats it, crazy i know
 	}

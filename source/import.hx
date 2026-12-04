@@ -1,20 +1,12 @@
 // importing utils and more so i dont have to put the shit in every file!!
 #if !macro
-#if DISCORD_RPC
-import utils.DiscordRPC;
-#end
-import utils.FunkinUtil;
-import utils.Highscore;
-
-import funkin.game.PlayState;
-import funkin.states.*;
+import funkin.menus.*;
 import funkin.objects.*;
 import funkin.objects.ui.*;
 import funkin.objects.game.*;
 import funkin.game.song.*;
-
-import shaders.*;
-
+import funkin.game.shaders.*;
+import funkin.game.PlayState;
 import funkin.backend.Globals;
 import funkin.backend.FunkinData;
 import funkin.backend.Difficulty;
@@ -24,6 +16,11 @@ import funkin.backend.music.MusicBeatSubstate;
 import funkin.backend.assets.Paths;
 import funkin.backend.assets.FunkinAssets;
 import funkin.backend.transition.LoadingState;
+#if DISCORD_RPC
+import funkin.backend.utils.DiscordRPC;
+#end
+import funkin.backend.utils.FunkinUtil;
+import funkin.backend.utils.Highscore;
 
 import openfl.Lib;
 

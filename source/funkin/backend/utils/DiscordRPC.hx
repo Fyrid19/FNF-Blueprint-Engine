@@ -1,4 +1,4 @@
-package utils;
+package funkin.backend.utils;
 
 import hxdiscord_rpc.Discord;
 import hxdiscord_rpc.Types;

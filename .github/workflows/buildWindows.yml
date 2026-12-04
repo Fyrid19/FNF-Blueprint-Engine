@@ -1,0 +1,65 @@
+name: Windows Debug Build
+on: [push]
+jobs:
+  buildRelease: # windows action build
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Setup Haxe
+      uses: krdlab/setup-haxe@v2
+      with:
+        haxe-version: 4.3.7
+
+    - name: Restore Haxelib Cache
+      uses: actions/cache/restore@v6
+      with:
+        path: ~/.haxelib
+        key: haxelib-windows-${{ hashFiles('**/*.hxml')}}
+
+    - name: Set up Haxelib dependencies 
+      run: |
+        haxelib install hmm
+        haxelib run hmm install
+
+    - name: Fix Lime
+      run: | # i don't know if i should be checking for lime.ndll, ill keep it like this for now
+        haxelib run lime rebuild cpp -clean
+
+    - name: Save Haxelib Cache
+      uses: actions/cache/save@v6
+      with:
+        path: ~/.haxelib
+        key: haxelib-windows-${{ hashFiles('**/*.hxml') }}
+
+    - name: Update submodules
+      run: git submodule update --init --recursive
+
+    - name: Restore Export Cache
+      uses: actions/cache/restore@v6
+      with:
+        path: export
+        key: export-windows
+
+    - name: Build Project
+      run: |
+        haxelib run lime build windows -debug
+    
+    - name: Save Export Cache
+      uses: actions/cache/save@v6
+      with:
+        path: export
+        key: export-windows
+
+    - name: Uploading Windows Build
+      uses: actions/upload-artifact@v4
+      with:
+        name: BlueprintWindows-${{ github.sha }}
+        path: export/debug/windows/bin
+
+    - name: Uploading Windows File # i took notes from cne with this one, seems like a good idea
+      uses: actions/upload-artifact@v4
+      with:
+        name: BlueprintEngine
+        path: export/debug/windows/bin/BlueprintEngine.exe
