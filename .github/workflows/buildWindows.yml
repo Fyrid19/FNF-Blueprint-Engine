@@ -1,7 +1,7 @@
 name: Windows Debug Build
 on: [push]
 jobs:
-  buildRelease: # windows action build
+  buildDebug: # windows action build
     runs-on: windows-latest
 
     steps:
@@ -16,11 +16,10 @@ jobs:
       uses: actions/cache/restore@v6
       with:
         path: ~/.haxelib
-        key: haxelib-windows
+        key: haxelib-windows-bpe
 
     - name: Set up Haxelib dependencies 
       run: |
-        haxelib setup
         haxelib install hmm
         haxelib run hmm install
 
@@ -32,7 +31,7 @@ jobs:
       uses: actions/cache/save@v6
       with:
         path: ~/.haxelib
-        key: haxelib-windows
+        key: haxelib-windows-bpe
 
     - name: Update submodules
       run: git submodule update --init --recursive
@@ -41,7 +40,7 @@ jobs:
       uses: actions/cache/restore@v6
       with:
         path: export
-        key: export-windows
+        key: export-windows-bpe
 
     - name: Build Project
       run: |
@@ -51,7 +50,7 @@ jobs:
       uses: actions/cache/save@v6
       with:
         path: export
-        key: export-windows
+        key: export-windows-bpe
 
     - name: Uploading Windows Build
       uses: actions/upload-artifact@v4
