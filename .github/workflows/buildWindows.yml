@@ -24,7 +24,7 @@ jobs:
         haxelib run hmm install
 
     - name: Fix Lime
-      run: | # i don't know if i should be checking for lime.ndll, ill keep it like this for now
+      run: | 
         haxelib run lime rebuild cpp -clean
 
     - name: Save Haxelib Cache
