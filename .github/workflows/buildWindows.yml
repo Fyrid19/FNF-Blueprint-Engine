@@ -1,5 +1,7 @@
-name: Windows Debug Build
+name: WindowsBinaries
+
 on: [push]
+
 jobs:
   buildDebug: # windows action build
     runs-on: windows-latest
@@ -25,7 +27,21 @@ jobs:
 
     - name: Fix Lime
       run: | 
-        haxelib run lime rebuild windows -clean
+        $hmmLibraries = Get-Content -Raw hmm.json | ConvertFrom-Json
+        $limeLibrary = $hmmLibraries | Where-Object { $_.name -eq "lime" }
+
+        if (Test-Path .haxelib/lime) {
+          Remove-Item -Recurse -Force -LiteralPath .haxelib/lime
+        }
+        
+        git clone $limeLibrary.url .haxelib/lime/git 
+        cd .haxelib/lime/git
+        git checkout $limeLibrary.ref
+        git submodule sync --recursive
+        git submodule update --init --recursive
+        haxelib dev lime .haxelib/lime/git
+        cd ../..
+
         haxelib run lime rebuild cpp -clean
 
     - name: Save Haxelib Cache
