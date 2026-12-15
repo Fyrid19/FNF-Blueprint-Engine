@@ -7,7 +7,7 @@ env:
   LIME_HASH: "113019ba93f8baddfe3a00dfe36de8e220b13e87"
 
 jobs:
-  buildDebug: # windows action build
+  windowsBuild: # windows action build
     runs-on: windows-latest
 
     steps:
@@ -33,7 +33,7 @@ jobs:
       shell: pwsh
       run: | 
         if (Test-Path .haxelib/lime) {
-          Remove-Item -Recurse -Force -LiteralPath .haxelib/lime
+          Remove-Path -Recurse -Force -LiteralPath .haxelib/lime
         }
         
         git clone ${{ env.LIME_REPO }} .haxelib/lime/git 
@@ -44,7 +44,8 @@ jobs:
         cd ../../..
         haxelib dev lime .haxelib/lime/git
 
-        haxelib run lime rebuild cpp -clean
+        haxelib run lime rebuild tools
+        haxelib run lime rebuild windows
 
     - name: Save Haxelib Cache
       uses: actions/cache/save@v6
@@ -63,7 +64,7 @@ jobs:
 
     - name: Build Project
       run: |
-        haxelib run lime build windows -debug
+        haxelib run lime build windows -release
     
     - name: Save Export Cache
       uses: actions/cache/save@v6
@@ -75,10 +76,10 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: BlueprintWindows-${{ github.sha }}
-        path: export/debug/windows/bin
+        path: export/windows/bin
 
     - name: Uploading Windows File # i took notes from cne with this one, seems like a good idea
       uses: actions/upload-artifact@v4
       with:
         name: BlueprintEngine
-        path: export/debug/windows/bin/BlueprintEngine.exe
+        path: export/windows/bin/BlueprintEngine.exe
