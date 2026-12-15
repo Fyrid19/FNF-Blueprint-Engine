@@ -44,8 +44,9 @@ jobs:
         cd ../../..
         haxelib dev lime .haxelib/lime/git
 
-        haxe tools/run/compile.hxml
-        haxe tools/hxcpp/compile.hxml
+        cd tools/hxcpp
+        haxe compile.hxml
+        cd ../..
 
         haxelib run lime rebuild tools
         haxelib run lime rebuild windows -release
