@@ -33,7 +33,7 @@ jobs:
       shell: pwsh
       run: | 
         if (Test-Path .haxelib/lime) {
-          Remove-Path -Recurse -Force -LiteralPath .haxelib/lime
+          Remove-Item -Recurse -Force -LiteralPath .haxelib/lime
         }
         
         git clone ${{ env.LIME_REPO }} .haxelib/lime/git 
@@ -45,7 +45,7 @@ jobs:
         haxelib dev lime .haxelib/lime/git
 
         haxelib run lime rebuild tools
-        haxelib run lime rebuild windows
+        haxelib run lime rebuild windows -release
 
     - name: Save Haxelib Cache
       uses: actions/cache/save@v6
